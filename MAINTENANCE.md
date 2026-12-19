@@ -1,4 +1,4 @@
-# bookmarklets — session notes
+# Maintenance
 
 README.md documents what each bookmarklet does and the limits of each. This
 file is the build and editing mechanics.

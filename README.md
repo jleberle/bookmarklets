@@ -210,3 +210,5 @@ downstream since the mangled code is still syntactically valid. Every build
 also syntax-checks each script with `vm.Script`, verifies the URL
 round-trip, and runs `test.js` first — aborting before anything is written
 to `dist/` if any of those fail.
+
+See the [maintenance notes](MAINTENANCE.md) for builds, shared helpers, and Shadow DOM support.
