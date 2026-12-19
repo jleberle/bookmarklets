@@ -9,7 +9,7 @@ Small browser bookmarklets for making web pages readable. Sources live in
 
 Requires any Node ≥ 16 (only `fs`, `path`, `vm`, and `child_process` are
 used, all stable since early Node versions — no other dependency). `.nvmrc`
-pins the exact version this is developed against; `nvm use` picks it up.
+sets the Node major version for CI and local development via `nvm use`.
 
 ```sh
 node build.js

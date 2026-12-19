@@ -17,8 +17,8 @@ No dependencies — only `fs`, `path`, `vm`, `child_process`. Node ≥ 16;
 `build.js` skips it and splices it into each entry at the `/*@include*/`
 marker. So shared helpers go in `_lib.js`, and a new file in `src/` is
 automatically a new bookmarklet — there is no registry. But `build.js`'s `META`
-map supplies each one's description for `dist/index.html`; a new bookmarklet
-with no `META` entry builds fine and ships undescribed.
+map supplies each one's description for `dist/index.html`; the build checks every
+entry for a nonblank description before writing any artifacts.
 
 ## `dist/` is committed
 

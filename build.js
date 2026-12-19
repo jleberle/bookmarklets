@@ -88,6 +88,14 @@ if (fs.existsSync(testFile)) {
   }
 }
 
+const entries = fs.readdirSync(SRC).filter(f => f.endsWith('.js') && f !== LIB_FILE).sort();
+for (const file of entries) {
+  const name = path.basename(file, '.js');
+  if (typeof META[name] !== 'string' || !META[name].trim()) {
+    throw new Error(`${file}: add a description to META in build.js`);
+  }
+}
+
 fs.mkdirSync(DIST, { recursive: true });
 
 const libRaw = fs.readFileSync(path.join(SRC, LIB_FILE), 'utf8');
@@ -134,7 +142,7 @@ function libFor(entrySrc) {
 }
 
 const built = [];
-for (const file of fs.readdirSync(SRC).filter(f => f.endsWith('.js') && f !== LIB_FILE).sort()) {
+for (const file of entries) {
   const name = path.basename(file, '.js');
   let raw = fs.readFileSync(path.join(SRC, file), 'utf8');
   assertNoLineComments(name, raw);
@@ -177,7 +185,7 @@ for (const file of fs.readdirSync(SRC).filter(f => f.endsWith('.js') && f !== LI
 
 const rows = built.map(b => `    <li>
       <a class="bm" href="${esc(b.url)}">${esc(b.name)}</a>
-      <p>${esc(META[b.name] || '')}</p>
+      <p>${esc(META[b.name])}</p>
     </li>`).join('\n');
 
 fs.writeFileSync(path.join(DIST, 'index.html'), `<!doctype html>
